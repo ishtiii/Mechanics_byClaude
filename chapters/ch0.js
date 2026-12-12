@@ -62,7 +62,8 @@ window.BOOK_CHAPTERS.ch0 = { html: String.raw`
 <div class="env definition"><p class="env-head">Definition 0.1 (Dimension)</p>
 <p>The dimension of a quantity $Q$, written $[Q]$, records how $Q$ depends on the base quantities: $[Q]=\mathsf M^{a}\mathsf L^{b}\mathsf T^{c}\mathsf\Theta^{d}\cdots$. A quantity with every exponent zero, such as an angle or a strain, is dimensionless.</p></div>
 
-<p>Some dimensions used throughout the book: force $\mathsf{MLT^{-2}}$, energy $\mathsf{ML^2T^{-2}}$, power $\mathsf{ML^2T^{-3}}$, pressure $\mathsf{ML^{-1}T^{-2}}$, momentum $\mathsf{MLT^{-1}}$, angular momentum and Planck's constant $\mathsf{ML^2T^{-1}}$, the gravitational constant $\mathsf{M^{-1}L^{3}T^{-2}}$.</p>
+<p>Some dimensions used throughout the book:</p>
+<table><thead><tr><th>Quantity</th><th>Dimension</th></tr></thead><tbody><tr><td>Force</td><td>$\mathsf{MLT^{-2}}$</td></tr><tr><td>Energy</td><td>$\mathsf{ML^2T^{-2}}$</td></tr><tr><td>Power</td><td>$\mathsf{ML^2T^{-3}}$</td></tr><tr><td>Pressure</td><td>$\mathsf{ML^{-1}T^{-2}}$</td></tr><tr><td>Momentum</td><td>$\mathsf{MLT^{-1}}$</td></tr><tr><td>Angular momentum</td><td>$\mathsf{ML^2T^{-1}}$</td></tr><tr><td>Planck’s constant</td><td>$\mathsf{ML^2T^{-1}}$</td></tr><tr><td>Gravitational constant</td><td>$\mathsf{M^{-1}L^{3}T^{-2}}$</td></tr></tbody></table>
 
 <div class="env law"><p class="env-head">Law 0.2 (Homogeneity of dimensions)</p>
 <p>Every term added, subtracted or equated in a valid physical equation has the same dimension, and the argument of an exponential, logarithm or trigonometric function is dimensionless.</p></div>
@@ -72,7 +73,7 @@ window.BOOK_CHAPTERS.ch0 = { html: String.raw`
 <details class="env example" open><summary>Example 0.1 — Testing two formulae</summary>
 <p><span class="step-label">Problem.</span> Check $v^2 = u^2 + 2as$ and the proposal $T = 2\pi\sqrt{g/\ell}$ for the period of a pendulum.</p>
 <p><span class="step-label">Strategy.</span> Compare the dimensions of all terms.</p>
-<p><span class="step-label">Solution.</span> $[v^2]=[u^2]=\mathsf{L^2T^{-2}}$ and $[as]=\mathsf{LT^{-2}}\cdot\mathsf L=\mathsf{L^2T^{-2}}$, so the first is homogeneous. For the second, $[\sqrt{g/\ell}] = \sqrt{\mathsf{LT^{-2}}/\mathsf L}=\mathsf T^{-1}$, but a period has dimension $\mathsf T$. The formula is wrong; the fraction must be $\ell/g$.</p>
+<p><span class="step-label">Solution.</span> $[v^2]=[u^2]=\mathsf{L^2T^{-2}}$ and $[as]=\mathsf{LT^{-2}}\cdot\mathsf L=\mathsf{L^2T^{-2}}$, so the first is homogeneous.<br>For the second, $[\sqrt{g/\ell}] = \sqrt{\mathsf{LT^{-2}}/\mathsf L}=\mathsf T^{-1}$, but a period has dimension $\mathsf T$.<br>The formula is wrong; the fraction must be $\ell/g$.</p>
 <p><span class="step-label">Sanity check.</span> A longer pendulum swings more slowly, so $\ell$ belongs in the numerator.</p>
 </details>
 
@@ -81,7 +82,7 @@ window.BOOK_CHAPTERS.ch0 = { html: String.raw`
 <p><span class="step-label">Strategy.</span> Write $v = C F^{a}\mu^{b}$ with $C$ dimensionless and match exponents.</p>
 <p><span class="step-label">Solution.</span></p>
 $$\mathsf{LT^{-1}} = (\mathsf{MLT^{-2}})^a(\mathsf{ML^{-1}})^b = \mathsf M^{a+b}\,\mathsf L^{a-b}\,\mathsf T^{-2a}$$
-<p>Hence $-2a=-1$, $a+b=0$, $a-b=1$. These give $a=\tfrac12$, $b=-\tfrac12$, so $v = C\sqrt{F/\mu}$.</p>
+<p>Hence $-2a=-1$, $a+b=0$, $a-b=1$.<br>These give $a=\tfrac12$, $b=-\tfrac12$, so $v = C\sqrt{F/\mu}$.</p>
 <p><span class="step-label">Sanity check.</span> Section 2.4 derives the same result from Newton's law and finds $C=1$.</p>
 </details>
 
@@ -147,7 +148,7 @@ $$\vec A\times\vec B = \begin{vmatrix}\hat{\imath}&\hat{\jmath}&\hat k\\ A_x&A_y
 
 <details class="env example" open><summary>Example 0.4 — Angle between two vectors</summary>
 <p><span class="step-label">Given.</span> $\vec A = 2\hat{\imath}+3\hat{\jmath}-\hat k$, $\vec B=\hat{\imath}-2\hat{\jmath}+2\hat k$.</p>
-<p><span class="step-label">Solution.</span> $\vec A\cdot\vec B = 2-6-2=-6$, $A=\sqrt{14}$, $B=3$, so $\cos\theta = -6/(3\sqrt{14})=-0.5345$ and $\theta = 122.3^\circ$. From (0.4), $\vec A\times\vec B = 4\hat{\imath}-5\hat{\jmath}-7\hat k$.</p>
+<p><span class="step-label">Solution.</span> $\vec A\cdot\vec B = 2-6-2=-6$, $A=\sqrt{14}$, $B=3$, so $\cos\theta = -6/(3\sqrt{14})=-0.5345$ and $\theta = 122.3^\circ$.<br>From (0.4), $\vec A\times\vec B = 4\hat{\imath}-5\hat{\jmath}-7\hat k$.</p>
 <p><span class="step-label">Sanity check.</span> $\vec A\cdot(4,-5,-7)=8-15+7=0$, so the product is perpendicular to $\vec A$.</p>
 </details>
 
@@ -193,13 +194,13 @@ $$y(t)=y_\infty+(y_0-y_\infty)\,e^{-t/\tau}. \tag{0.6}$$
 <details class="env example"><summary>Example 0.5 — Fall with linear drag</summary>
 <p><span class="step-label">Given.</span> $m\,dv/dt = mg - bv$, $v(0)=0$, with $m=0.50\ \mathrm{kg}$, $b=0.25\ \mathrm{kg\,s^{-1}}$.</p>
 <p><span class="step-label">Strategy.</span> Rewrite as $dv/dt=-(v-mg/b)/(m/b)$ and use (0.6).</p>
-<p><span class="step-label">Solution.</span> $\tau=m/b=2.0\ \mathrm s$, $v_\infty=mg/b=19.6\ \mathrm{m\,s^{-1}}$, so $v(t)=v_\infty(1-e^{-t/\tau})$. At $t=2.0\ \mathrm s$, $v=19.62(1-e^{-1})=12.4\ \mathrm{m\,s^{-1}}$.</p>
+<p><span class="step-label">Solution.</span> $\tau=m/b=2.0\ \mathrm s$, $v_\infty=mg/b=19.6\ \mathrm{m\,s^{-1}}$, so $v(t)=v_\infty(1-e^{-t/\tau})$.<br>At $t=2.0\ \mathrm s$, $v=19.62(1-e^{-1})=12.4\ \mathrm{m\,s^{-1}}$.</p>
 <p><span class="step-label">Sanity check.</span> For small $t$, $v\approx v_\infty t/\tau = gt$, which is free fall.</p>
 </details>
 
 <details class="env example"><summary>Example 0.6 — An underdamped initial-value problem</summary>
 <p><span class="step-label">Given.</span> $\ddot x+4\dot x+13x=0$, $x(0)=2$, $\dot x(0)=0$.</p>
-<p><span class="step-label">Solution.</span> $\lambda^2+4\lambda+13=0$ gives $\lambda=-2\pm3i$, so $x=e^{-2t}(C_1\cos3t+C_2\sin3t)$. Then $x(0)=C_1=2$ and $\dot x(0)=-2C_1+3C_2=0$, so $C_2=4/3$:</p>
+<p><span class="step-label">Solution.</span> $\lambda^2+4\lambda+13=0$ gives $\lambda=-2\pm3i$, so $x=e^{-2t}(C_1\cos3t+C_2\sin3t)$.<br>Then $x(0)=C_1=2$ and $\dot x(0)=-2C_1+3C_2=0$, so $C_2=4/3$:</p>
 $$x(t)=e^{-2t}\left(2\cos3t+\tfrac43\sin3t\right)$$
 <p><span class="step-label">Sanity check.</span> Here $\gamma=2\lt\omega_0=\sqrt{13}$, so oscillation is expected.</p>
 </details>
