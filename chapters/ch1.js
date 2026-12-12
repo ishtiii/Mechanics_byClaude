@@ -7,13 +7,21 @@ window.BOOK_CHAPTERS.ch1 = { html: String.raw`
   <p><em>Primary reference: Resnick, Halliday &amp; Krane, 5th ed.</em></p>
 </header>
 
+<h3>How this chapter follows your textbook</h3>
+<p>Source: the supplied <em>Resnick, Halliday &amp; Krane</em>, 5th ed., selected topics.</p>
+<table><thead><tr><th>Book sections</th><th>Topic</th><th>Here</th></tr></thead><tbody>
+<tr><td>3-2 to 3-8</td><td>Force, mass, Newton’s laws</td><td>§1.3</td></tr>
+<tr><td>4-1 to 4-3</td><td>Motion in a plane, projectiles</td><td>§1.1, §1.2</td></tr>
+<tr><td>4-5, 4-6</td><td>Circular and relative motion</td><td>§1.1, §1.2</td></tr>
+<tr><td>5-1 to 5-4</td><td>Friction and other applications</td><td>§1.3</td></tr>
+<tr><td>14-1 to 14-8</td><td>Gravitation and planetary motion</td><td>§1.5, §1.6</td></tr>
+</tbody></table>
 <div class="objectives"><p class="box-title">Learning objectives</p>
 <p>By the end of this chapter, you should be able to:</p>
 <ul>
 <li>describe motion with $\vec r(t)$, $\vec v(t)$, $\vec a(t)$, and resolve acceleration into tangential and normal parts;</li>
 <li>derive and apply the equations of projectile motion, on level ground and on an incline;</li>
-<li>set up Newton's laws for connected bodies, friction and variable mass;</li>
-<li>use energy and momentum conservation, and know when each applies;</li>
+<li>set up Newton's laws for connected bodies, friction;</li>
 <li>prove the shell theorem and derive all three of Kepler's laws from the inverse-square law.</li>
 </ul></div>
 
@@ -21,14 +29,14 @@ window.BOOK_CHAPTERS.ch1 = { html: String.raw`
 <ul>
 <li>$\vec v=d\vec r/dt$, $\vec a=d\vec v/dt = \dfrac{dv}{dt}\hat T+\dfrac{v^2}{\rho}\hat N$.</li>
 <li>Projectile: $T=\dfrac{2v_0\sin\theta_0}{g}$, $H=\dfrac{v_0^2\sin^2\theta_0}{2g}$, $R=\dfrac{v_0^2\sin2\theta_0}{g}$.</li>
-<li>$\vec F_{\text{net}}=m\vec a$ (constant mass); $\vec J=\int\vec F\,dt=\Delta\vec p$.</li>
-<li>$W_{\text{net}}=\Delta K$; for conservative forces $F_x=-dU/dx$ and $K+U$ is constant.</li>
+<li>$\vec F_{\text{net}}=m\vec a$ (constant mass).</li>
 <li>Central force $\Rightarrow$ $\vec L$ constant $\Rightarrow$ plane orbit and equal areas.</li>
 <li>Inverse square: ellipse, $T^2=\dfrac{4\pi^2}{GM}a^3$, $E=-\dfrac{GMm}{2a}$.</li>
 </ul></div>
 
 <section class="book-section" id="sec-1-1">
 <h2>1.1 Motion in One &amp; Two Dimensions</h2>
+<p><em>Book: §4-1, §4-6.</em></p>
 <p>Kinematics describes motion without asking what causes it. The description rests on one vector function of time, the position, and two derivatives of it.</p>
 
 <div class="env definition"><p class="env-head">Definition 1.1 (Position, velocity, acceleration)</p>
@@ -75,23 +83,16 @@ $$\vec a=\frac{d(v\hat T)}{dt}=\frac{dv}{dt}\hat T+v\frac{d\hat T}{dt}=\underbra
 
 <div class="trap">Zero velocity does not mean zero acceleration (the top of a vertical throw), and constant speed does not mean zero acceleration (uniform circular motion). Distance and displacement differ whenever the motion reverses.</div>
 
-<details class="env example" open><summary>Example 1.1 — Distance against displacement</summary>
-<p><span class="step-label">Given.</span> $x(t)=t^3-6t^2+9t$ (SI units), $0\le t\le4\ \mathrm s$.</p>
-<p><span class="step-label">Strategy.</span> Find where $v$ changes sign and add the magnitudes of the pieces.</p>
-<p><span class="step-label">Solution.</span> $v=3t^2-12t+9=3(t-1)(t-3)$ and $a=6t-12$. The particle turns at $t=1$ and $3\ \mathrm s$. Positions: $x(0)=0$, $x(1)=4$, $x(3)=0$, $x(4)=4\ \mathrm m$. Displacement $=4\ \mathrm m$; distance $=4+4+4=12\ \mathrm m$.</p>
-<p><span class="step-label">Sanity check.</span> Distance is never smaller than the magnitude of the displacement.</p>
-</details>
-
 <details class="env example"><summary>Example 1.2 — Speeding up on a circular track</summary>
-<p><span class="step-label">Given.</span> A car starts from rest on a circle of $R=50\ \mathrm m$ with $a_t=1.5\ \mathrm{m\,s^{-2}}$. Find $\vec a$ at $t=8.0\ \mathrm s$.</p>
-<p><span class="step-label">Solution.</span> $v=a_tt=12\ \mathrm{m\,s^{-1}}$; $a_c=v^2/R=2.88\ \mathrm{m\,s^{-2}}$; $a=\sqrt{1.5^2+2.88^2}=3.25\ \mathrm{m\,s^{-2}}$ at $\arctan(2.88/1.5)=62.5^\circ$ from the velocity, towards the inside.</p>
+<p><span class="step-label">Given.</span> A car starts from rest on a circle of $R=50\ \mathrm m$ with $a_t=1.5\ \mathrm{m\,s^{-2}}$.<br>Find $\vec a$ at $t=8.0\ \mathrm s$.</p>
+<p><span class="step-label">Solution.</span> $v=a_tt=12\ \mathrm{m\,s^{-1}}$<br> $a_c=v^2/R=2.88\ \mathrm{m\,s^{-2}}$<br> $a=\sqrt{1.5^2+2.88^2}=3.25\ \mathrm{m\,s^{-2}}$ at $\arctan(2.88/1.5)=62.5^\circ$ from the velocity, towards the inside.</p>
 <p><span class="step-label">Sanity check.</span> $a$ exceeds each component and is less than their sum.</p>
 </details>
 
 <details class="env example"><summary>Example 1.3 — Crossing a river</summary>
 <p><span class="step-label">Given.</span> Width $200\ \mathrm m$, current $3.0\ \mathrm{m\,s^{-1}}$, boat speed in still water $5.0\ \mathrm{m\,s^{-1}}$.</p>
 <p><span class="step-label">Strategy.</span> $\vec v_{\text{boat,ground}}=\vec v_{\text{boat,water}}+\vec v_{\text{water,ground}}$.</p>
-<p><span class="step-label">Solution.</span> (a) To land directly opposite, the upstream component must cancel the current: $5\sin\beta=3$, $\beta=36.9^\circ$ upstream of straight across; the crossing speed is $4.0\ \mathrm{m\,s^{-1}}$ and $t=50\ \mathrm s$. (b) To cross fastest, point straight across: $t=200/5=40\ \mathrm s$, landing $3\times40=120\ \mathrm m$ downstream.</p>
+<p><span class="step-label">Solution.</span> (a) To land directly opposite, the upstream component must cancel the current: $5\sin\beta=3$, $\beta=36.9^\circ$ upstream of straight across; the crossing speed is $4.0\ \mathrm{m\,s^{-1}}$ and $t=50\ \mathrm s$.<br>(b) To cross fastest, point straight across: $t=200/5=40\ \mathrm s$, landing $3\times40=120\ \mathrm m$ downstream.</p>
 <p><span class="step-label">Sanity check.</span> The shortest path and the shortest time are different requirements.</p>
 </details>
 
@@ -109,6 +110,7 @@ $$\vec a=\frac{d(v\hat T)}{dt}=\frac{dv}{dt}\hat T+v\frac{d\hat T}{dt}=\underbra
 
 <section class="book-section" id="sec-1-2">
 <h2>1.2 Projectile Motion</h2>
+<p><em>Book: §4-3 to §4-5.</em></p>
 <p>A projectile moves under gravity alone. Neglecting air resistance and the curvature of the Earth, $a_x=0$ and $a_y=-g$.</p>
 
 <figure>
@@ -159,14 +161,14 @@ $$R=\frac{2v_0^2\sin\alpha\cos(\alpha+\beta)}{g\cos^2\beta}. \tag{1.10}$$
 
 <details class="env example" open><summary>Example 1.4 — Level ground</summary>
 <p><span class="step-label">Given.</span> $v_0=40\ \mathrm{m\,s^{-1}}$, $\theta_0=30^\circ$.</p>
-<p><span class="step-label">Solution.</span> $T=2(40)(0.5)/9.81=4.08\ \mathrm s$; $H=(20)^2/19.62=20.4\ \mathrm m$; $R=1600\sin60^\circ/9.81=141\ \mathrm m$.</p>
+<p><span class="step-label">Solution.</span> $T=2(40)(0.5)/9.81=4.08\ \mathrm s$<br> $H=(20)^2/19.62=20.4\ \mathrm m$<br> $R=1600\sin60^\circ/9.81=141\ \mathrm m$.</p>
 <p><span class="step-label">Sanity check.</span> $H/R=0.144=\tfrac14\tan30^\circ$.</p>
 </details>
 
 <details class="env example"><summary>Example 1.5 — Horizontal launch from a cliff</summary>
 <p><span class="step-label">Given.</span> Height $45\ \mathrm m$, horizontal launch at $20\ \mathrm{m\,s^{-1}}$.</p>
 <p><span class="step-label">Strategy.</span> Vertical motion fixes the time; horizontal motion then fixes the distance.</p>
-<p><span class="step-label">Solution.</span> $t=\sqrt{2(45)/9.81}=3.03\ \mathrm s$; $x=20t=60.6\ \mathrm m$; $v_y=gt=29.7\ \mathrm{m\,s^{-1}}$; impact speed $\sqrt{20^2+29.7^2}=35.8\ \mathrm{m\,s^{-1}}$ at $56.1^\circ$ below the horizontal.</p>
+<p><span class="step-label">Solution.</span> $t=\sqrt{2(45)/9.81}=3.03\ \mathrm s$<br> $x=20t=60.6\ \mathrm m$<br> $v_y=gt=29.7\ \mathrm{m\,s^{-1}}$<br> impact speed $\sqrt{20^2+29.7^2}=35.8\ \mathrm{m\,s^{-1}}$ at $56.1^\circ$ below the horizontal.</p>
 <p><span class="step-label">Sanity check.</span> Energy gives $v^2=20^2+2(9.81)(45)=1283$, so $v=35.8$.</p>
 </details>
 
@@ -186,10 +188,17 @@ $$R=\frac{2v_0^2\sin\alpha\cos(\alpha+\beta)}{g\cos^2\beta}. \tag{1.10}$$
 <li>Treat $x$ and $y$ separately and join them through $t$.</li>
 <li>Equation (1.6) answers "does it clear the wall?" without finding $t$.</li>
 </ul></div>
+<h3>Uniform circular motion (§4-5)</h3>
+<p>The position on a circle of radius $r$ with constant angular speed $\omega$ is</p>
+$$\vec r=r(\cos\omega t\,\hat\imath+\sin\omega t\,\hat\jmath)$$
+<p>Differentiating twice gives</p>
+$$\vec a=-\omega^2\vec r,\qquad a=\frac{v^2}{r},\qquad T=\frac{2\pi r}{v}$$
+<p>The acceleration points to the centre.</p>
 </section>
 
 <section class="book-section" id="sec-1-3">
 <h2>1.3 Newton's Laws of Motion</h2>
+<p><em>Book: §3-2 to §3-8 and Chapter 5.</em></p>
 <div class="env law"><p class="env-head">Law 1.7 (First law)</p><p>There exist frames of reference, called inertial, in which a body free of net external force remains at rest or moves with constant velocity.</p></div>
 <div class="env law"><p class="env-head">Law 1.8 (Second law)</p><p>In an inertial frame the net external force on a particle equals the rate of change of its momentum $\vec p=m\vec v$; for constant mass,</p>
 $$\vec F_{\text{net}}=\frac{d\vec p}{dt}=m\vec a. \tag{1.11}$$</div>
@@ -226,41 +235,6 @@ $$a=\frac{m_2-m_1(\sin\theta+\mu_k\cos\theta)}{m_1+m_2}\,g. \tag{1.13}$$
 <p>This assumes $m_2$ actually descends. Check against static friction first.</p>
 </div>
 
-<h3>Variable mass: the rocket</h3>
-<div class="env derivation"><p class="env-head">Derivation 1.13 (Rocket equation)</p>
-<p>At time $t$ a rocket has mass $m$ and velocity $v$. In $dt$ it ejects gas of mass $-dm$ (with $dm\lt0$) at speed $u$ backward <em>relative to the rocket</em>. Apply impulse–momentum to the same fixed set of particles:</p>
-$$\underbrace{(m+dm)(v+dv)+(-dm)(v-u)}_{p(t+dt)}-\underbrace{mv}_{p(t)}=F_{\text{ext}}\,dt.$$
-<p>Expanding and dropping the second-order term $dm\,dv$ leaves $m\,dv+u\,dm=F_{\text{ext}}\,dt$, that is,</p>
-$$m\frac{dv}{dt}=F_{\text{ext}}+u\left|\frac{dm}{dt}\right|. \tag{1.14}$$
-<p>The last term is the <em>thrust</em>. For vertical flight, $F_{\text{ext}}=-mg$, so $dv=-u\,dm/m-g\,dt$. Integrating from rest with constant $u$ and $g$,</p>
-$$v(t)=u\ln\frac{m_0}{m(t)}-gt. \tag{1.15}$$
-</div>
-<div class="trap">Do not apply $\vec F=d(m\vec v)/dt$ to the rocket alone as $m\,\dot{\vec v}+\vec v\,\dot m$. That expression depends on the observer's velocity and gives the wrong thrust. The thrust involves the exhaust speed <em>relative to the rocket</em>.</div>
-
-<h3>Impulse and momentum</h3>
-<div class="env theorem"><p class="env-head">Theorem 1.14 (Impulse–momentum)</p><p>The impulse of the net force equals the change in momentum:</p>
-$$\vec J=\int_{t_1}^{t_2}\vec F_{\text{net}}\,dt=\vec p_2-\vec p_1.$$</div>
-<div class="env proof"><p class="env-head">Proof</p><p>Integrate $\vec F_{\text{net}}=d\vec p/dt$ from $t_1$ to $t_2$.</p></div>
-
-<details class="env example" open><summary>Example 1.7 — Block, incline and hanging mass</summary>
-<p><span class="step-label">Given.</span> $m_1=4.0\ \mathrm{kg}$, $m_2=5.0\ \mathrm{kg}$, $\theta=30^\circ$, $\mu_s=0.30$, $\mu_k=0.20$.</p>
-<p><span class="step-label">Strategy.</span> Test for slipping, then use (1.13).</p>
-<p><span class="step-label">Solution.</span> Net pull up the slope before friction: $(5-4\sin30^\circ)g=29.4\ \mathrm N$; the most static friction can supply is $0.30(4)g\cos30^\circ=10.2\ \mathrm N$, so it moves. Then $a=\dfrac{5-4(0.5+0.20\times0.866)}{9}(9.81)=2.51\ \mathrm{m\,s^{-2}}$ and $F_T=m_2(g-a)=36.5\ \mathrm N$.</p>
-<p><span class="step-label">Sanity check.</span> $F_T\lt m_2g=49\ \mathrm N$, as it must be for $m_2$ to accelerate downward.</p>
-</details>
-
-<details class="env example"><summary>Example 1.8 — A sounding rocket</summary>
-<p><span class="step-label">Given.</span> $m_0=5000\ \mathrm{kg}$, fuel $3500\ \mathrm{kg}$, burn rate $50\ \mathrm{kg\,s^{-1}}$, $u=2500\ \mathrm{m\,s^{-1}}$, vertical, constant $g$, no drag.</p>
-<p><span class="step-label">Solution.</span> Thrust $=2500\times50=1.25\times10^5\ \mathrm N$. Initial acceleration $=125000/5000-9.81=15.2\ \mathrm{m\,s^{-2}}$. Burn time $=70\ \mathrm s$. From (1.15), $v=2500\ln(5000/1500)-9.81(70)=2.32\times10^3\ \mathrm{m\,s^{-1}}$.</p>
-<p><span class="step-label">Sanity check.</span> Thrust exceeds the initial weight $4.9\times10^4\ \mathrm N$, so the rocket lifts off.</p>
-</details>
-
-<details class="env example"><summary>Example 1.9 — Force of a bat on a ball</summary>
-<p><span class="step-label">Given.</span> A $0.15\ \mathrm{kg}$ ball arrives at $40\ \mathrm{m\,s^{-1}}$, leaves at $50\ \mathrm{m\,s^{-1}}$ in the opposite direction; contact lasts $4.0\ \mathrm{ms}$.</p>
-<p><span class="step-label">Solution.</span> $J=0.15[50-(-40)]=13.5\ \mathrm{N\,s}$; $\bar F=J/\Delta t=3.4\times10^3\ \mathrm N$.</p>
-<p><span class="step-label">Sanity check.</span> This is over 2000 times the ball's weight, so ignoring gravity during the blow is justified.</p>
-</details>
-
 <div class="quiz" data-title="Quick Quiz 1.3">
   <div class="q" data-answer="2"><p>A book rests on a table. The third-law partner of the book's weight is</p><ol class="choices"><li>the normal force from the table</li><li>the force of the book on the table</li><li>the gravitational pull of the book on the Earth</li></ol><div class="why">Partners are the same kind of force on swapped bodies.</div></div>
   <div class="q" data-answer="1"><p>A block is at rest on a $20^\circ$ slope with $\mu_s=0.6$. The friction force equals</p><ol class="choices"><li>$\mu_smg\cos20^\circ$</li><li>$mg\sin20^\circ$</li><li>zero</li></ol><div class="why">Static friction supplies only what equilibrium requires.</div></div>
@@ -269,95 +243,40 @@ $$\vec J=\int_{t_1}^{t_2}\vec F_{\text{net}}\,dt=\vec p_2-\vec p_1.$$</div>
 <div class="takeaways"><p class="box-title">Key takeaways</p><ul>
 <li>Draw one free-body diagram per body; write one equation per direction.</li>
 <li>$f_s\le\mu_sN$ is an inequality, not an equation.</li>
-<li>Rocket thrust is $u|dm/dt|$.</li>
 </ul></div>
+<h3>Mass and weight (§3-4, §3-7)</h3>
+<table><thead><tr><th></th><th>Mass</th><th>Weight</th></tr></thead><tbody>
+<tr><td>Meaning</td><td>Resistance to acceleration</td><td>Gravitational force $m\vec g$</td></tr>
+<tr><td>Type</td><td>Scalar</td><td>Vector</td></tr>
+<tr><td>SI unit</td><td>kg</td><td>N</td></tr>
+<tr><td>Changes with place?</td><td>No</td><td>Yes</td></tr></tbody></table>
+<h3>Dynamics of circular motion (§5-4)</h3>
+<p>The net inward force must equal $mv^2/R$. It is not an extra force.</p>
+<p><strong>Conical pendulum</strong> (string at angle $\theta$ to the vertical):</p>
+$$T\cos\theta=mg$$
+$$T\sin\theta=\frac{mv^2}{R}$$
+$$\tan\theta=\frac{v^2}{Rg}$$
+<p><strong>Frictionless banked road:</strong> the normal force replaces the tension, so the same result $\tan\theta=v^2/Rg$ gives the design angle.</p>
+<p><strong>Flat road:</strong> static friction supplies the force, so</p>
+$$v_{\max}=\sqrt{\mu_s gR}$$
+<h3>Forces and free-body diagrams (§5-1)</h3>
+<p>The four fundamental interactions are gravitational, electromagnetic, weak and strong. The electromagnetic and weak ones are unified as the electroweak interaction.</p>
+<p>Everyday contact forces (normal force, friction, tension) are electromagnetic in origin.</p>
+<p>For a free-body diagram:</p>
+<ol><li>Isolate one body.</li><li>Draw only the forces acting on it.</li><li>Choose axes.</li><li>Apply Newton’s second law to each axis.</li></ol>
+<p>Friction arises microscopically from bonding between the high points of the two surfaces.</p>
+<h3>The rotor (§5-4)</h3>
+<p>A rider is pressed against the wall of a spinning cylinder. The normal force supplies the centripetal force, and friction holds the rider up.</p>
+$$N=\frac{mv^2}{R}$$
+$$\mu_sN\ge mg$$
+$$v_{\min}=\sqrt{\frac{gR}{\mu_s}}$$
 </section>
 
-<section class="book-section" id="sec-1-4">
-<h2>1.4 Work, Energy, Momentum &amp; Collisions</h2>
-<div class="env definition"><p class="env-head">Definition 1.15 (Work, kinetic energy, power)</p>
-<p>The work done by $\vec F$ along a path is $W=\int\vec F\cdot d\vec r$. The kinetic energy is $K=\tfrac12mv^2$. Power is $P=dW/dt=\vec F\cdot\vec v$.</p></div>
-<div class="env theorem"><p class="env-head">Theorem 1.16 (Work–energy)</p><p>The work of the net force on a particle equals its change in kinetic energy, $W_{\text{net}}=\Delta K$.</p></div>
-<div class="env proof"><p class="env-head">Proof</p>
-$$W_{\text{net}}=\int m\frac{d\vec v}{dt}\cdot\vec v\,dt=\int\frac{d}{dt}\Big(\tfrac12m\,\vec v\cdot\vec v\Big)dt=\tfrac12mv_2^2-\tfrac12mv_1^2.$$
-</div>
 
-<h3>Conservative forces and potential energy</h3>
-<div class="env definition"><p class="env-head">Definition 1.17 (Conservative force)</p>
-<p>A force is conservative if its work between two points is independent of the path, equivalently zero round every closed path. Then a potential energy $U$ exists with $\Delta U=-W=-\int\vec F\cdot d\vec r$; in one dimension $F_x=-dU/dx$.</p></div>
-<div class="env theorem"><p class="env-head">Theorem 1.18 (Conservation of mechanical energy)</p><p>If only conservative forces do work, $E=K+U$ is constant. If other forces do work $W_{\text{nc}}$, then $\Delta E=W_{\text{nc}}$.</p></div>
-<div class="env proof"><p class="env-head">Proof</p><p>$\Delta K=W_{\text c}+W_{\text{nc}}=-\Delta U+W_{\text{nc}}$, so $\Delta(K+U)=W_{\text{nc}}$.</p></div>
-<p>Examples: uniform gravity, $U=mgy$; spring, $U=\tfrac12kx^2$; gravitation, $U=-GMm/r$. Equilibrium occurs where $dU/dx=0$, stable at a minimum of $U$ and unstable at a maximum.</p>
-
-<h3>Momentum and centre of mass</h3>
-<div class="env definition"><p class="env-head">Definition 1.19 (Centre of mass)</p><p>For particles of total mass $M$, $\vec r_{\text{cm}}=\dfrac1M\sum m_i\vec r_i$, or $\dfrac1M\int\vec r\,dm$ for a continuous body.</p></div>
-<div class="env theorem"><p class="env-head">Theorem 1.20 (Motion of a system)</p><p>$M\vec a_{\text{cm}}=\vec F_{\text{ext}}$. Hence the total momentum $\vec P=M\vec v_{\text{cm}}$ is conserved whenever the net external force vanishes, separately in each direction.</p></div>
-<div class="env proof"><p class="env-head">Proof</p>
-<p>Differentiate Definition 1.19 twice: $M\vec a_{\text{cm}}=\sum m_i\vec a_i=\sum_i\big(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\big)$. By the third law $\vec F_{ij}=-\vec F_{ji}$, so the internal forces cancel in pairs.</p>
-</div>
-
-<h3>Collisions</h3>
-<p>In a brief collision internal forces dominate, so momentum is conserved. A collision is <em>elastic</em> if kinetic energy is also conserved, <em>inelastic</em> otherwise, and <em>perfectly inelastic</em> if the bodies move off together.</p>
-<div class="env derivation"><p class="env-head">Derivation 1.21 (Elastic collision in one dimension)</p>
-<p>Velocities before are $u_1,u_2$, after $v_1,v_2$. Conservation gives</p>
-$$m_1(u_1-v_1)=m_2(v_2-u_2),\qquad m_1(u_1^2-v_1^2)=m_2(v_2^2-u_2^2).$$
-<p>Divide the second by the first (valid if a collision occurs, $u_1\ne v_1$): $u_1+v_1=v_2+u_2$, or</p>
-$$v_2-v_1=u_1-u_2. \tag{1.16}$$
-<p>The speed of separation equals the speed of approach. Solving (1.16) with momentum conservation,</p>
-$$v_1=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},\qquad v_2=\frac{(m_2-m_1)u_2+2m_1u_1}{m_1+m_2}. \tag{1.17}$$
-<p>For real collisions one writes $v_2-v_1=e(u_1-u_2)$, with coefficient of restitution $0\le e\le1$.</p>
-</div>
-<div class="env derivation"><p class="env-head">Derivation 1.22 (Energy lost in a perfectly inelastic collision)</p>
-<p>The common velocity is $V=(m_1u_1+m_2u_2)/(m_1+m_2)$. Subtracting the final from the initial kinetic energy and simplifying,</p>
-$$\Delta K_{\text{lost}}=\frac12\,\frac{m_1m_2}{m_1+m_2}\,(u_1-u_2)^2. \tag{1.18}$$
-<p>Only the energy of relative motion can be lost; the energy of the centre of mass cannot.</p>
-</div>
-<div class="env theorem"><p class="env-head">Theorem 1.23 (Equal masses in two dimensions)</p><p>If a particle strikes an identical particle at rest elastically and obliquely, the two move off at right angles.</p></div>
-<div class="env proof"><p class="env-head">Proof</p><p>Momentum gives $\vec u=\vec v_1+\vec v_2$; energy gives $u^2=v_1^2+v_2^2$. Squaring the first, $u^2=v_1^2+v_2^2+2\vec v_1\cdot\vec v_2$, so $\vec v_1\cdot\vec v_2=0$.</p></div>
-
-<figure>
-<svg viewBox="0 0 340 170" width="340" role="img" aria-label="Oblique elastic collision of equal masses: after impact the two velocities are perpendicular">
-  <circle cx="30" cy="90" r="12" fill="currentColor"/><circle cx="160" cy="90" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-  <g stroke-width="2.5" style="stroke:var(--accent)"><path d="M45 90H110"/><path d="M170 82L282 17"/><path d="M168 101L206 167"/></g>
-  <g style="fill:var(--accent)"><polygon points="110,90 99,85 99,95"/><polygon points="282,17 270,18 275,27"/><polygon points="206,167 196,160 205,155"/></g>
-  <g fill="currentColor" font-size="15" font-style="italic"><text x="68" y="80">u</text><text x="236" y="32">v₁</text><text x="206" y="140">v₂</text><text x="196" y="96">90°</text></g>
-</svg>
-<figcaption>Fig. 1.4 — Equal masses, one initially at rest: $\vec v_1\perp\vec v_2$.</figcaption>
-</figure>
-
-<div class="trap">Momentum is conserved in an inelastic collision; kinetic energy is not. In a ballistic pendulum, use momentum across the impact and energy during the swing, never energy across the impact.</div>
-
-<details class="env example" open><summary>Example 1.10 — Down a ramp onto a rough floor</summary>
-<p><span class="step-label">Given.</span> A block slides from rest down a frictionless ramp of height $1.5\ \mathrm m$, then across a floor with $\mu_k=0.25$.</p>
-<p><span class="step-label">Solution.</span> At the bottom $v=\sqrt{2gh}=5.42\ \mathrm{m\,s^{-1}}$. On the floor all the energy goes to friction: $mgh=\mu_kmgd$, so $d=h/\mu_k=6.0\ \mathrm m$.</p>
-<p><span class="step-label">Sanity check.</span> The mass cancels, and a smoother floor gives a longer slide.</p>
-</details>
-
-<details class="env example"><summary>Example 1.11 — Ballistic pendulum</summary>
-<p><span class="step-label">Given.</span> A $10\ \mathrm g$ bullet lodges in a $2.0\ \mathrm{kg}$ block, which rises $12\ \mathrm{cm}$.</p>
-<p><span class="step-label">Solution.</span> Swing: $V=\sqrt{2gh}=1.53\ \mathrm{m\,s^{-1}}$. Impact: $mv=(m+M)V$, so $v=201V=308\ \mathrm{m\,s^{-1}}$. Fraction of kinetic energy lost $=M/(M+m)=99.5\%$.</p>
-<p><span class="step-label">Sanity check.</span> A light projectile striking a heavy target keeps very little kinetic energy.</p>
-</details>
-
-<details class="env example"><summary>Example 1.12 — Two elastic collisions</summary>
-<p><span class="step-label">Head-on.</span> $2.0\ \mathrm{kg}$ at $6.0\ \mathrm{m\,s^{-1}}$ strikes $4.0\ \mathrm{kg}$ at rest. From (1.17), $v_1=-2.0$ and $v_2=4.0\ \mathrm{m\,s^{-1}}$. Momentum $12$ and energy $36\ \mathrm J$ are both unchanged, and $v_{\text{cm}}=2.0\ \mathrm{m\,s^{-1}}$ throughout.</p>
-<p><span class="step-label">Oblique, equal masses.</span> A ball at $5.0\ \mathrm{m\,s^{-1}}$ is deflected by $30^\circ$. By Theorem 1.23 the target leaves at $60^\circ$ on the other side, with $v_1=5\cos30^\circ=4.33$ and $v_2=5\sin30^\circ=2.50\ \mathrm{m\,s^{-1}}$.</p>
-<p><span class="step-label">Sanity check.</span> $4.33^2+2.50^2=25.0$.</p>
-</details>
-
-<div class="quiz" data-title="Quick Quiz 1.4">
-  <div class="q" data-answer="0"><p>A body's speed doubles. Its kinetic energy and momentum become</p><ol class="choices"><li>four times and twice</li><li>twice and twice</li><li>four times and four times</li></ol><div class="why">$K\propto v^2$, $p\propto v$.</div></div>
-  <div class="q" data-answer="2"><p>A shell explodes in flight. Neglecting air resistance, the centre of mass of the fragments</p><ol class="choices"><li>stops</li><li>falls vertically</li><li>continues along the original parabola until a fragment hits something</li></ol><div class="why">Explosion forces are internal.</div></div>
-</div>
-
-<div class="takeaways"><p class="box-title">Key takeaways</p><ul>
-<li>Momentum needs no external force; mechanical energy needs no non-conservative work.</li>
-<li>Elastic: relative speed is preserved.</li>
-</ul></div>
-</section>
 
 <section class="book-section" id="sec-1-5">
 <h2>1.5 Central Forces &amp; Gravitation</h2>
+<p><em>Book: §14-1 to §14-6, §14-8.</em></p>
 <div class="env definition"><p class="env-head">Definition 1.24 (Central force; angular momentum)</p>
 <p>A central force has the form $\vec F=f(r)\,\hat r$ about a fixed centre $O$. The angular momentum of a particle about $O$ is $\vec L=\vec r\times\vec p$, and the torque is $\vec\tau=\vec r\times\vec F$.</p></div>
 <div class="env theorem"><p class="env-head">Theorem 1.25 (Conservation and planar orbit)</p><p>Under a central force $\vec L$ is constant, and the motion lies in a fixed plane through $O$.</p></div>
@@ -409,7 +328,7 @@ $$v_e=\sqrt{\frac{2GM}{R}}=\sqrt{2gR}. \tag{1.22}$$
 
 <details class="env example" open><summary>Example 1.13 — A low Earth orbit</summary>
 <p><span class="step-label">Given.</span> Altitude $400\ \mathrm{km}$, $R_E=6371\ \mathrm{km}$, $GM_E=3.986\times10^{14}\ \mathrm{m^3\,s^{-2}}$.</p>
-<p><span class="step-label">Solution.</span> $r=6.771\times10^6\ \mathrm m$; $v=\sqrt{GM/r}=7.67\ \mathrm{km\,s^{-1}}$; $T=2\pi r/v=5.55\times10^3\ \mathrm s=92.4$ min.</p>
+<p><span class="step-label">Solution.</span> $r=6.771\times10^6\ \mathrm m$<br> $v=\sqrt{GM/r}=7.67\ \mathrm{km\,s^{-1}}$<br> $T=2\pi r/v=5.55\times10^3\ \mathrm s=92.4$ min.</p>
 <p><span class="step-label">Sanity check.</span> The International Space Station, at about this height, circles in roughly an hour and a half.</p>
 </details>
 
@@ -422,7 +341,7 @@ $$v_e=\sqrt{\frac{2GM}{R}}=\sqrt{2gR}. \tag{1.22}$$
 <details class="env example"><summary>Example 1.15 — A tunnel through the Earth</summary>
 <p><span class="step-label">Given.</span> A frictionless straight tunnel along a diameter of a uniform, non-rotating Earth.</p>
 <p><span class="step-label">Strategy.</span> Use the interior field $g(r)=g_0r/R$.</p>
-<p><span class="step-label">Solution.</span> $\ddot x=-(g_0/R)x$ is simple harmonic with period $T=2\pi\sqrt{R/g_0}=5.06\times10^3\ \mathrm s$. A one-way trip takes half of this, $42.2$ min.</p>
+<p><span class="step-label">Solution.</span> $\ddot x=-(g_0/R)x$ is simple harmonic with period $T=2\pi\sqrt{R/g_0}=5.06\times10^3\ \mathrm s$.<br>A one-way trip takes half of this, $42.2$ min.</p>
 <p><span class="step-label">Sanity check.</span> The period equals that of a satellite skimming the surface.</p>
 </details>
 
@@ -435,10 +354,32 @@ $$v_e=\sqrt{\frac{2GM}{R}}=\sqrt{2gR}. \tag{1.22}$$
 <li>Central force: $\vec\tau=0$, so $\vec L$ is constant and the orbit is planar.</li>
 <li>Outside any spherically symmetric body, treat it as a point mass.</li>
 </ul></div>
+<h3>The constant G (§14-3)</h3>
+<p>Cavendish’s torsion balance measures the tiny attraction between lead spheres. The twist of the fibre balances the gravitational torque.</p>
+$$G=6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$$
+<h3>Gravity near the Earth (§14-4)</h3>
+<p>For a spherical Earth of mass $M$ and radius $R$:</p>
+$$g_0=\frac{GM}{R^2}$$
+<p>At height $h$:</p>
+$$g=\frac{GM}{(R+h)^2}\approx g_0\left(1-\frac{2h}{R}\right)\quad(h\ll R)$$
+<p>At depth $d$, for uniform density (by the shell theorem):</p>
+$$g=g_0\left(1-\frac{d}{R}\right)$$
+<p>Rotation also lowers the measured value. At latitude $\lambda$, approximately:</p>
+$$g\approx g_0-\omega^2R\cos^2\lambda$$
+<h3>Gravitational potential energy (§14-6)</h3>
+<p>Take $U=0$ at infinite separation. Then</p>
+$$U(r)=-\int_\infty^r\left(-\frac{GMm}{r'^2}\right)dr'=-\frac{GMm}{r}$$
+<p>For several particles, add one such term for every pair.</p>
+<h3>Inertial and gravitational mass (§14-4)</h3>
+<p>Inertial mass appears in $F=m_Ia$. Gravitational mass appears in the law of gravitation. Experiments find them proportional to very high precision, so all bodies fall with the same acceleration.</p>
+<p>The <strong>principle of equivalence</strong> states that, locally, a uniform gravitational field cannot be distinguished from an accelerating frame.</p>
+<h3>Apparent weight and weightlessness</h3>
+<p>A scale reads the normal force. In free fall or in orbit that force is zero, although gravity still acts.</p>
 </section>
 
 <section class="book-section" id="sec-1-6">
 <h2>1.6 Kepler's Laws of Planetary Motion</h2>
+<p><em>Book: §14-7.</em></p>
 <p>Kepler found three regularities in Tycho Brahe's observations. All three follow from Newton's law (1.19). We treat the Sun, of mass $M$, as fixed, which is a good approximation when $M\gg m$.</p>
 <div class="env law"><p class="env-head">Law 1.30 (Kepler's laws)</p>
 <ol>
@@ -505,13 +446,13 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 
 <details class="env example"><summary>Example 1.17 — Halley's comet</summary>
 <p><span class="step-label">Given.</span> $T\approx76$ yr, $e=0.967$.</p>
-<p><span class="step-label">Solution.</span> $a=76^{2/3}=17.9$ AU; $r_p=a(1-e)=0.59$ AU; $r_a=a(1+e)=35.3$ AU; $v_p/v_a=r_a/r_p=60$.</p>
+<p><span class="step-label">Solution.</span> $a=76^{2/3}=17.9$ AU;<br>$r_p=a(1-e)=0.59$ AU;<br>$r_a=a(1+e)=35.3$ AU;<br>$v_p/v_a=r_a/r_p=60$.</p>
 <p><span class="step-label">Sanity check.</span> The comet is seen only briefly, because it moves fastest when near the Sun.</p>
 </details>
 
 <details class="env example"><summary>Example 1.18 — An elliptical satellite orbit</summary>
 <p><span class="step-label">Given.</span> Perigee altitude $300\ \mathrm{km}$, apogee altitude $3000\ \mathrm{km}$.</p>
-<p><span class="step-label">Solution.</span> $r_p=6671$, $r_a=9371\ \mathrm{km}$, so $a=8021\ \mathrm{km}$ and $e=(r_a-r_p)/(r_a+r_p)=0.168$. From (1.26), $v_p=8.36\ \mathrm{km\,s^{-1}}$; then $v_a=v_pr_p/r_a=5.95\ \mathrm{km\,s^{-1}}$; from (1.25), $T=7.15\times10^3\ \mathrm s=119$ min.</p>
+<p><span class="step-label">Solution.</span> $r_p=6671$, $r_a=9371\ \mathrm{km}$, so $a=8021\ \mathrm{km}$ and $e=(r_a-r_p)/(r_a+r_p)=0.168$.<br>From (1.26), $v_p=8.36\ \mathrm{km\,s^{-1}}$<br> then $v_a=v_pr_p/r_a=5.95\ \mathrm{km\,s^{-1}}$<br> from (1.25), $T=7.15\times10^3\ \mathrm s=119$ min.</p>
 <p><span class="step-label">Sanity check.</span> The period is longer than the 92 min of the lower circular orbit in Example 1.13.</p>
 </details>
 
@@ -525,6 +466,10 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 <li>Area law: angular momentum. Ellipse: inverse square. Period law: both.</li>
 <li>$E=-GMm/2a$ and $v^2=GM(2/r-1/a)$ solve most orbit problems.</li>
 </ul></div>
+<h3>Two-body motion and satellites (§14-7)</h3>
+<p>Both bodies actually orbit their common centre of mass. For circular orbits with separation $d$:</p>
+$$T^2=\frac{4\pi^2d^3}{G(M+m)}$$
+<p>A <strong>geosynchronous satellite</strong> has a period of one day. Over the equator it stays above one point, at an orbital radius of about $4.22\times10^4\ \mathrm{km}$.</p>
 </section>
 
 <div class="formula-sheet"><p class="box-title">Chapter 1 formula sheet</p>
@@ -535,7 +480,6 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 <tr><td>Curvilinear motion</td><td>$a_t=dv/dt$, $a_c=v^2/\rho$</td></tr>
 <tr><td>Projectile</td><td>$y=x\tan\theta_0-gx^2/(2v_0^2\cos^2\theta_0)$</td></tr>
 <tr><td>Atwood</td><td>$a=(m_1-m_2)g/(m_1+m_2)$</td></tr>
-<tr><td>Rocket</td><td>$v=u\ln(m_0/m)-gt$</td></tr>
 <tr><td>Elastic 1D</td><td>$v_2-v_1=u_1-u_2$</td></tr>
 <tr><td>Inelastic loss</td><td>$\tfrac12\mu_r(u_1-u_2)^2$, $\mu_r=m_1m_2/(m_1+m_2)$</td></tr>
 <tr><td>Gravitation</td><td>$F=GMm/r^2$, $V=-GM/r$</td></tr>
@@ -545,11 +489,10 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 </table></div>
 
 <div>
+<h2>Chapter 1 review questions</h2>
+<ol><li>State Newton’s three laws. Why do the forces of an action–reaction pair never cancel each other?</li><li>Distinguish mass from weight.</li><li>Derive the trajectory of a projectile and show that it is a parabola.</li><li>Why is uniform circular motion accelerated? Derive a = v²/r.</li><li>Derive the banking angle of a frictionless curve.</li><li>State the two shell theorems.</li><li>How does g change with height, depth and latitude?</li><li>State Kepler’s three laws and derive T² ∝ a³ for a circular orbit.</li><li>A 1200 kg car rounds a flat curve of radius 50 m with μs = 0.60. Find its maximum speed. (Answer: 17 m/s)</li><li>At what height is g half its surface value? Take R = 6370 km. (Answer: about 2640 km)</li></ol>
 <h2>Chapter 1 numerical practice problems</h2>
 <p>Attempt each before opening its solution.</p>
-
-<details class="problem"><summary>P1.1 (§1.1) A car accelerates from rest at $2.0\ \mathrm{m\,s^{-2}}$ for $10\ \mathrm s$, cruises for $20\ \mathrm s$, then brakes at $4.0\ \mathrm{m\,s^{-2}}$ to rest. Find the distance and mean speed.</summary>
-<div class="solution"><ol><li>Cruise speed $=2\times10=20\ \mathrm{m\,s^{-1}}$.</li><li>Distances: $\tfrac12(2)(10)^2=100$; $20\times20=400$; $20^2/(2\times4)=50\ \mathrm m$.</li><li>Total $550\ \mathrm m$ in $10+20+5=35\ \mathrm s$; mean speed $15.7\ \mathrm{m\,s^{-1}}$.</li></ol></div></details>
 
 <details class="problem"><summary>P1.2 (§1.1) $\vec r=3t^2\hat{\imath}+2t^3\hat{\jmath}$ (SI). At $t=1\ \mathrm s$ find $a_t$, $a_c$ and the radius of curvature.</summary>
 <div class="solution"><ol><li>$\vec v=(6,6)$, $\vec a=(6,12)$.</li><li>$a_t=\vec a\cdot\vec v/v=108/(6\sqrt2)=12.7\ \mathrm{m\,s^{-2}}$.</li><li>$a_c=|\vec v\times\vec a|/v=36/(6\sqrt2)=4.24\ \mathrm{m\,s^{-2}}$.</li><li>$\rho=v^2/a_c=72/4.243=17.0\ \mathrm m$.</li></ol></div></details>
@@ -564,13 +507,7 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 <div class="solution"><ol><li>$a=g(\sin35^\circ-0.30\cos35^\circ)=3.22\ \mathrm{m\,s^{-2}}$.</li><li>$v=\sqrt{2(3.216)(4.0)}=5.07\ \mathrm{m\,s^{-1}}$.</li></ol></div></details>
 
 <details class="problem"><summary>P1.6 (§1.3) Find the least force, and its angle above the horizontal, that will start a $10\ \mathrm{kg}$ crate moving on a floor with $\mu_s=0.50$.</summary>
-<div class="solution"><ol><li>$N=mg-F\sin\phi$; on the point of slipping $F\cos\phi=\mu_sN$.</li><li>$F=\mu_smg/(\cos\phi+\mu_s\sin\phi)$.</li><li>The denominator is largest when $\tan\phi=\mu_s$, where it equals $\sqrt{1+\mu_s^2}$.</li><li>$\phi=26.6^\circ$, $F=0.50(98.1)/1.118=43.9\ \mathrm N$.</li></ol></div></details>
-
-<details class="problem"><summary>P1.7 (§1.4) $U(x)=x^4-8x^2$ (J, m). Find the equilibria and their stability. A $2.0\ \mathrm{kg}$ particle passes $x=2$ at $3.0\ \mathrm{m\,s^{-1}}$; between what points does it move?</summary>
-<div class="solution"><ol><li>$U'=4x^3-16x=0$ at $x=0,\pm2$.</li><li>$U''=12x^2-16$: negative at $0$ (unstable), positive at $\pm2$ (stable).</li><li>$E=\tfrac12(2)(3)^2+U(2)=9-16=-7\ \mathrm J$.</li><li>Turning points: $x^4-8x^2+7=0$, so $x^2=1$ or $7$. It oscillates between $x=1.00$ and $2.65\ \mathrm m$.</li></ol></div></details>
-
-<details class="problem"><summary>P1.8 (§1.4) A $3.0\ \mathrm{kg}$ body moving east at $4.0\ \mathrm{m\,s^{-1}}$ collides and sticks to a $2.0\ \mathrm{kg}$ body moving north at $5.0\ \mathrm{m\,s^{-1}}$. Find the final velocity and energy lost.</summary>
-<div class="solution"><ol><li>$\vec V=(12\hat{\imath}+10\hat{\jmath})/5=2.4\hat{\imath}+2.0\hat{\jmath}$.</li><li>$V=3.12\ \mathrm{m\,s^{-1}}$ at $39.8^\circ$ north of east.</li><li>Before: $24+25=49\ \mathrm J$. After: $\tfrac12(5)(9.76)=24.4\ \mathrm J$. Lost: $24.6\ \mathrm J$.</li></ol></div></details>
+<div class="solution"><ol><li>$N=mg-F\sin\phi$<br> on the point of slipping $F\cos\phi=\mu_sN$.</li><li>$F=\mu_smg/(\cos\phi+\mu_s\sin\phi)$.</li><li>The denominator is largest when $\tan\phi=\mu_s$, where it equals $\sqrt{1+\mu_s^2}$.</li><li>$\phi=26.6^\circ$, $F=0.50(98.1)/1.118=43.9\ \mathrm N$.</li></ol></div></details>
 
 <details class="problem"><summary>P1.9 (§1.5) At what altitude is the Earth's field half its surface value?</summary>
 <div class="solution"><ol><li>$R^2/(R+h)^2=\tfrac12$.</li><li>$h=(\sqrt2-1)R=2.64\times10^3\ \mathrm{km}$.</li></ol></div></details>
@@ -578,10 +515,10 @@ $$v^2=GM\left(\frac2r-\frac1a\right). \tag{1.26}$$
 <details class="problem"><summary>P1.10 (§1.5) How much energy takes $1000\ \mathrm{kg}$ from rest on the Earth's surface into a circular orbit of radius $2R_E$? Ignore rotation and drag.</summary>
 <div class="solution"><ol><li>Initial: $E_i=-GMm/R$.</li><li>Final, from (1.21): $E_f=-GMm/4R$.</li><li>$\Delta E=3GMm/4R=4.69\times10^{10}\ \mathrm J$.</li></ol></div></details>
 
-<details class="problem"><summary>P1.11 (§1.6) Find the altitude of a geostationary orbit, using the sidereal day $86164\ \mathrm s$.</summary>
+<details class="problem"><summary>P1.11 (§1.5) Find the altitude of a geostationary orbit, using the sidereal day $86164\ \mathrm s$.</summary>
 <div class="solution"><ol><li>$r^3=GMT^2/4\pi^2=7.50\times10^{22}\ \mathrm{m^3}$.</li><li>$r=4.216\times10^7\ \mathrm m$.</li><li>Altitude $=r-R_E=3.58\times10^4\ \mathrm{km}$, above the equator.</li></ol></div></details>
 
-<details class="problem"><summary>P1.12 (§1.6) An asteroid has perihelion 1 AU and aphelion 3 AU. Find $a$, $e$, $T$ and the ratio of its greatest to least speed.</summary>
-<div class="solution"><ol><li>$a=2$ AU; $e=(3-1)/(3+1)=0.50$.</li><li>$T=2^{3/2}=2.83$ yr.</li><li>$v_p/v_a=r_a/r_p=3$.</li></ol></div></details>
+<details class="problem"><summary>P1.12 (§1.5) An asteroid has perihelion 1 AU and aphelion 3 AU. Find $a$, $e$, $T$ and the ratio of its greatest to least speed.</summary>
+<div class="solution"><ol><li>$a=2$ AU;<br>$e=(3-1)/(3+1)=0.50$.</li><li>$T=2^{3/2}=2.83$ yr.</li><li>$v_p/v_a=r_a/r_p=3$.</li></ol></div></details>
 </div>
 ` };
