@@ -322,7 +322,7 @@
     theme.addEventListener("change", () => { store.set("theme", theme.value); apply(theme.value); });
 
     const narrow = matchMedia("(max-width: 56rem)");
-    setTOC(!narrow.matches);
+    setTOC(false);
     $("#btn-toc").addEventListener("click", () => setTOC(document.body.classList.contains("toc-closed")));
     $("#toc").addEventListener("click", e => { if (e.target.closest("a") && narrow.matches) setTOC(false); });
 
