@@ -321,3 +321,47 @@ main details.problem .solution { padding: .5rem 0 0; margin-top: .5rem; border-t
   .sim-controls input[type="range"] { width: 100%; }
 }
 .katex { position: relative; }
+
+/* ===== Book page layout and speed ===== */
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:root { --gutter: clamp(1.15rem, 6vw, 5rem); }
+.chapter:not(:empty), .title-page { max-width: 44rem; padding: 3.5rem var(--gutter); }
+/* Each section opens like a new page; off-screen sections are not laid out. */
+.book-section {
+  margin: 2.5rem calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter) 0;
+  border-top: 14px solid var(--desk);
+  content-visibility: auto; contain-intrinsic-size: auto 3000px;
+}
+.book-section > h2:first-child { margin-top: .5rem; }
+.sidenote { float: none !important; margin-right: 0 !important; width: auto !important; }
+main p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main .sim-readout, main .box-title, main .env-head, main .sim-title { text-align: left; }
+
+/* Tablet */
+@media (max-width: 68rem) { body { font-size: 1.06rem; } }
+
+/* Phone: a full-width page with book-sized type */
+@media (max-width: 40rem) {
+  :root { --gutter: 1.15rem; }
+  body { font-size: 1rem; }
+  main { padding-left: 0; padding-right: 0; padding-bottom: 3rem; }
+  .chapter:not(:empty), .title-page { padding: 2rem var(--gutter); margin-bottom: .9rem; box-shadow: none; }
+  .book-section { border-top-width: .9rem; margin-top: 2rem; }
+  main p, main li { line-height: 1.5; }
+  main li { margin-bottom: .25rem; }
+  main ul, main ol { padding-left: 1.3rem; }
+  main h2 { font-size: 1.25rem; margin: 1.6rem 0 .7rem; }
+  main h3 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
+  .chapter-open h1 { font-size: 1.7rem; }
+  .chapter-number { font-size: 1.05rem; }
+  .title-page h1 { font-size: 1.7rem; }
+  main .env { padding: .5rem 0 .5rem .7rem; margin: 1.1rem 0; border-left-width: 3px; background: none; border-radius: 0; }
+  .copy-tex { opacity: .4; font-size: .7rem; }
+  #search, .tools select { font-size: 16px; }
+  .toolbar { transition: transform .2s; }
+  body.bar-hidden .toolbar { transform: translateY(-100%); }
+}
+@media print {
+  .book-section { content-visibility: visible; margin: 0; padding: 0; border: 0; }
+  .chapter:not(:empty), .title-page { padding: 0; }
+}
