@@ -682,9 +682,9 @@
     paint = surface(root, 340, "Planck spectrum compared with the Rayleigh-Jeans law, with the Wien peak marked", (g, w, ht) => {
       const T = temp(), lm = b / T, box = frame(w, ht);
       const peak = planck(lm, T), top = 1.4 * peak;
-      // Wavelength axis in nanometres; energy density in kJ m⁻³ nm⁻¹ (= J m⁻⁴ × 1e-12).
-      const unit = 1e-12;
-      const map = axes(g, box, [0, 4000], [0, top * unit], "wavelength λ (nm)", "u_λ (kJ m⁻³ nm⁻¹)");
+      // Wavelength axis in nanometres; energy density in mJ m⁻³ nm⁻¹ (= J m⁻⁴ × 1e-6).
+      const unit = 1e-6;
+      const map = axes(g, box, [0, 4000], [0, top * unit], "wavelength λ (nm)", "energy density (mJ m⁻³ nm⁻¹)");
       g.globalAlpha = 0.16; g.fillStyle = css("--amber");
       g.fillRect(map.X(380), box.y, map.X(750) - map.X(380), box.h);
       g.globalAlpha = 1; g.fillStyle = css("--muted"); g.textAlign = "center";
@@ -694,12 +694,10 @@
       plot(g, box, map, nm.map(l => [l, planck(l * 1e-9, T) * unit]), css("--accent"));
       plot(g, box, map, [[lm * 1e9, 0], [lm * 1e9, peak * unit]], css("--muted"), [3, 3]);
       dot(g, map.X(lm * 1e9), map.Y(peak * unit), css("--accent"));
-      g.fillStyle = css("--ink"); g.textAlign = "right";
-      g.fillText("solid: Planck · dashed: Rayleigh–Jeans", box.x + box.w - 8, box.y + 14);
     });
     function update() {
       const T = temp();
-      readout.textContent = `Wien peak λ_m = b/T = ${(b / T * 1e9).toFixed(0)} nm. Total emitted power per unit area σT⁴ = ${(sigma * T ** 4).toExponential(3)} W/m². ` +
+      readout.textContent = `Solid curve: Planck. Dashed curve: Rayleigh–Jeans. Wien peak λₘ = b/T = ${(b / T * 1e9).toFixed(0)} nm. Total emitted power per unit area σT⁴ = ${(sigma * T ** 4).toExponential(3)} W/m². ` +
         `Rayleigh–Jeans keeps rising as λ → 0, which is the ultraviolet catastrophe.`;
       paint();
     }
