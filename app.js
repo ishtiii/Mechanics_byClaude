@@ -64,9 +64,17 @@
     });
   }
 
-  function typeset() {
-    if (!window.renderMathInElement) return;
-    window.renderMathInElement(book, {
+  // Equations are typeset a little at a time: whatever is near the screen first, the rest
+  // in short background slices. Doing all of them at once freezes a phone for seconds.
+  const pending = new Set();
+  let chunks = [];
+  let watcher = null;
+  const later = fn => window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 600 }) : setTimeout(fn, 50);
+
+  function render(chunk) {
+    if (!pending.delete(chunk)) return;
+    if (watcher) watcher.unobserve(chunk);
+    window.renderMathInElement(chunk, {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "\\[", right: "\\]", display: true },
@@ -76,7 +84,95 @@
       throwOnError: false,
       strict: "ignore"
     });
+    addCopyButtons(chunk);
   }
+  const renderAll = () => pending.forEach(render);
+  function renderSlice() {
+    const began = performance.now();
+    for (const chunk of pending) {
+      render(chunk);
+      if (performance.now() - began > 12) break;
+    }
+    if (pending.size) later(renderSlice);
+  }
+
+  function typeset() {
+    if (!window.renderMathInElement) return;
+    // Give equations that sit directly in a section a box of their own.
+    $$(".chapter, .book-section", book).forEach(box => {
+      Array.from(box.childNodes).forEach(node => {
+        if (node.nodeType !== 3 || !node.data.includes("$")) return;
+        const holder = el("div");
+        node.replaceWith(holder);
+        holder.append(node);
+      });
+    });
+    chunks = $$(".chapter > :not(.book-section), .book-section > *", book);
+    chunks.forEach(chunk => pending.add(chunk));
+    if (window.IntersectionObserver) {
+      watcher = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) render(e.target); }),
+        { rootMargin: "1000px 0px" });
+      chunks.forEach(chunk => watcher.observe(chunk));
+    }
+    later(renderSlice);
+  }
+
+  // Typeset the destination before jumping, so the page does not shift after arrival.
+  function goTo(target, offset) {
+    const at = chunks.findIndex(c => target === c || target.contains(c) || c.contains(target));
+    if (at >= 0) chunks.slice(Math.max(0, at - 8), at + 20).forEach(render);
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    const want = offset !== undefined ? offset : parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    hold(target, want);
+  }
+
+  // Keep the destination still while the text around it is being typeset.
+  // Any touch, wheel, click or key press hands control straight back to the reader.
+  let holding = 0;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(type => addEventListener(type, () => { holding++; }, { passive: true }));
+  function hold(target, want) {
+    const mine = ++holding;
+    const began = performance.now();
+    let settled = 0;
+    const step = () => {
+      if (mine !== holding) return;
+      const off = target.getBoundingClientRect().top - want;
+      if (Math.abs(off) > 1) scrollBy({ top: off, behavior: "instant" });
+      settled = pending.size || Math.abs(off) > 1 ? 0 : settled + 1;
+      if (settled < 30 && performance.now() - began < 15000) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // The browser's own scroll memory cannot cope with content typeset on demand,
+  // so remember which block was at the top and return to it after a refresh.
+  function keepPlace() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    addEventListener("pagehide", () => {
+      const at = chunks.findIndex(c => { const r = c.getBoundingClientRect(); return r.height > 0 && r.bottom > 100; });
+      try { sessionStorage.setItem("phy0533.place", JSON.stringify(scrollY > 200 && at >= 0 ? { at, top: chunks[at].getBoundingClientRect().top } : null)); }
+      catch (e) { /* ignore */ }
+    });
+  }
+  function returnToPlace() {
+    const nav = performance.getEntriesByType("navigation")[0];
+    let place = null;
+    try { place = JSON.parse(sessionStorage.getItem("phy0533.place")); } catch (e) { /* ignore */ }
+    if (nav && nav.type !== "navigate" && place && chunks[place.at]) return goTo(chunks[place.at], place.top);
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) goTo(target);
+  }
+
+  // Shrink an equation that is slightly too wide for the screen instead of making it scroll.
+  const fitter = window.IntersectionObserver && new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    fitter.unobserve(e.target);
+    const box = $(".katex-display", e.target), math = box && $(".katex", box);
+    if (!math) return;
+    math.style.fontSize = "";
+    const scale = box.clientWidth / box.scrollWidth;
+    if (scale < 1) math.style.fontSize = Math.max(0.72, scale * 0.98).toFixed(3) + "em";
+  }));
 
   /* ---------- 2. Copy LaTeX ---------- */
   function copyText(text) {
@@ -92,8 +188,8 @@
     return navigator.clipboard ? navigator.clipboard.writeText(text).catch(fallback) : fallback();
   }
 
-  function addCopyButtons() {
-    $$(".katex-display", book).forEach(display => {
+  function addCopyButtons(scope) {
+    $$(".katex-display", scope).forEach(display => {
       const source = $('annotation[encoding="application/x-tex"]', display);
       if (!source) return;
       const wrap = el("div", { class: "eq-wrap" });
@@ -106,6 +202,7 @@
       });
       display.replaceWith(wrap);
       wrap.append(display, button);
+      if (fitter) fitter.observe(wrap);
     });
   }
 
@@ -220,6 +317,7 @@
       clear();
       const needle = query.trim().toLowerCase();
       if (needle.length < 2) return;
+      renderAll();
       document.body.classList.add("searching");
       const walker = document.createTreeWalker(book, NodeFilter.SHOW_TEXT, {
         acceptNode: n => n.parentElement.closest(".katex, svg, script, noscript, button, select, output, .sim, .notice")
@@ -326,12 +424,23 @@
     $("#btn-toc").addEventListener("click", () => setTOC(document.body.classList.contains("toc-closed")));
     $("#toc").addEventListener("click", e => { if (e.target.closest("a") && narrow.matches) setTOC(false); });
 
+    document.addEventListener("click", e => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || e.defaultPrevented || link.classList.contains("skip-link")) return;
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      try { history.pushState(null, "", link.getAttribute("href")); } catch (error) { /* file:// */ }
+      goTo(target);
+    });
+
     const setAll = open => $$("details", book).forEach(d => { d.open = open; });
     $("#btn-expand").addEventListener("click", () => setAll(true));
     $("#btn-collapse").addEventListener("click", () => setAll(false));
 
     let beforePrint = [];
     addEventListener("beforeprint", () => {
+      renderAll();
       beforePrint = $$("details:not([open])", book);
       beforePrint.forEach(d => { d.open = true; });
     });
@@ -350,12 +459,18 @@
       .map(a => ({ a, target: document.getElementById(a.dataset.sec) }))
       .filter(x => x.target);
     let ticking = false;
+    let lastY = scrollY;
     addEventListener("scroll", () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
         top.hidden = scrollY < 600;
+        if (Math.abs(scrollY - lastY) > 8) {
+          const hide = scrollY > lastY && scrollY > 200 && document.body.classList.contains("toc-closed") && !bar.contains(document.activeElement);
+          document.body.classList.toggle("bar-hidden", hide);
+          lastY = scrollY;
+        }
         let current = null;
         spy.forEach(x => {
           if (x.target.offsetParent && x.target.getBoundingClientRect().top < 160) current = x;
@@ -608,7 +723,7 @@
     const exp = slider(controls, "Isothermal ratio V₂/V₁", 1.2, 3, 0.1, 2, v => v.toFixed(1), () => update());
     const play = el("button", { type: "button" });
     const label = () => { play.textContent = playing ? "Pause cycle" : "Run cycle"; };
-    play.addEventListener("click", () => { playing = !playing; label(); });
+    play.addEventListener("click", () => { playing = !playing; label(); wake(); });
     label();
     controls.append(play);
 
@@ -656,21 +771,33 @@
       paintPV();
       paintTS();
     }
+    let frameId = 0;
+    function note() {
+      const text = names[Math.floor(phase)];
+      if (phaseNote.textContent !== text) phaseNote.textContent = text;
+    }
     function tick(time) {
-      if (playing && visible && last !== null) {
+      frameId = 0;
+      if (!playing || !visible) return;
+      if (last !== null) {
         phase = (phase + Math.min(time - last, 100) / 1800) % 4;
         paintPV();
         paintTS();
+        note();
       }
-      phaseNote.textContent = names[Math.floor(phase)];
       last = time;
-      requestAnimationFrame(tick);
+      frameId = requestAnimationFrame(tick);
     }
-    // Animate only while the widget is on screen.
-    if (window.IntersectionObserver) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(root);
-    else visible = true;
+    function wake() {
+      if (frameId || !playing || !visible) return;
+      last = null;
+      frameId = requestAnimationFrame(tick);
+    }
     update();
-    requestAnimationFrame(tick);
+    note();
+    // Animate only while the widget is on screen.
+    if (window.IntersectionObserver) new IntersectionObserver(e => { visible = e[0].isIntersecting; wake(); }).observe(root);
+    else { visible = true; wake(); }
   };
 
   sims.blackbody = function (root, controls, readout) {
@@ -726,16 +853,16 @@
 
   /* ---------- Start ---------- */
   function start() {
-    const steps = [injectChapters, typeset, addCopyButtons, setupProgress, setupQuizzes, setupSims, setupSearch, setupChrome];
+    const steps = [injectChapters, setupProgress, setupQuizzes, setupSims, typeset, setupSearch, setupChrome];
     steps.forEach(step => {
       // One broken chapter block must not take down the rest of the book.
       try { step(); } catch (error) { console.error(step.name + " failed:", error); }
     });
     if (document.fonts) document.fonts.ready.then(redrawAll);
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
-    }
+    keepPlace();
+    // After "load", so the browser's own jump to a #link cannot override this one.
+    if (document.readyState === "complete") returnToPlace();
+    else addEventListener("load", () => setTimeout(returnToPlace, 0));
   }
   start();
 })();
