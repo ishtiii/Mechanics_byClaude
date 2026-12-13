@@ -291,3 +291,33 @@ figcaption { color: var(--ink); font-size: .95rem; }
 /* Reference problem lists (chapters 2 to 4) */
 .ref-problems { list-style: none; padding-left: 0; }
 .ref-problems li { margin: .35rem 0; }
+/* ===== Readability pass: boxes, headings, problems, small screens ===== */
+main h2 { border-bottom: 2px solid var(--rule); padding-bottom: .35rem; }
+main h3 { color: var(--accent); }
+main h4 { font-style: normal; margin: 1.4rem 0 .4rem; }
+main .env { margin: 1.6rem 0; padding: .8rem 1.1rem; border-left: 4px solid var(--muted); background: var(--panel); border-radius: 0 6px 6px 0; }
+main .env.law, main .env.theorem { border-left-color: var(--accent); }
+main .env.definition { border-left-color: var(--blue); }
+main .env-head { margin: 0 0 .5rem; }
+main .env h4:first-of-type { margin-top: 1rem; }
+main .objectives, main .blueprint, main .takeaways, main .formula-sheet {
+  border: 1px solid var(--rule); border-top: 4px solid var(--blue); background: var(--panel);
+  border-radius: 6px; padding: .6rem 1.1rem; margin: 1.6rem 0;
+}
+main .blueprint { border-top-color: var(--accent); }
+main .takeaways { border-top-color: var(--green); }
+main .trap { border: 1px dashed var(--amber); border-radius: 6px; padding: .7rem 1.1rem; }
+main details.problem { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem .9rem; margin: .6rem 0; }
+main details.problem[open] { background: var(--panel); }
+main details.problem .solution { padding: .5rem 0 0; margin-top: .5rem; border-top: 1px solid var(--rule); }
+.theory-list li { padding-left: .2rem; }
+.sim-controls label { flex-wrap: wrap; }
+@media (max-width: 40rem) {
+  .chapter:not(:empty), .title-page { padding-left: 1rem; padding-right: 1rem; }
+  main { padding-left: .4rem; padding-right: .4rem; }
+  main .env, main .objectives, main .blueprint, main .takeaways, main .formula-sheet { padding-left: .7rem; padding-right: .7rem; }
+  main th, main td { padding: .35rem .4rem; font-size: .92rem; }
+  .katex-display > .katex > .katex-html > .tag { position: static; display: block; text-align: right; }
+  .sim-controls input[type="range"] { width: 100%; }
+}
+.katex { position: relative; }
