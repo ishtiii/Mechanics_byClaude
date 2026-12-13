@@ -202,12 +202,6 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 
 #to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 25; }
 
-/* ---------- Revision mode ----------
-   Keeps headings, Blueprints, Definitions, Theorems/Laws, Takeaways and Formula Sheets.
-   Those blocks must be direct children of a .book-section or of .chapter. */
-body.revision:not(.searching) .book-section > :not(h2, .blueprint, .definition, .theorem, .law, .takeaways, .formula-sheet),
-body.revision:not(.searching) .chapter > :not(.chapter-open, .book-section, .blueprint, .takeaways, .formula-sheet) { display: none; }
-
 /* ---------- Narrow screens ---------- */
 @media (max-width: 68rem) {
   .running-head { display: none; }
