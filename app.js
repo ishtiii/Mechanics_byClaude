@@ -326,16 +326,6 @@
     $("#btn-toc").addEventListener("click", () => setTOC(document.body.classList.contains("toc-closed")));
     $("#toc").addEventListener("click", e => { if (e.target.closest("a") && narrow.matches) setTOC(false); });
 
-    const revision = $("#btn-revision");
-    const setRevision = on => {
-      document.body.classList.toggle("revision", on);
-      revision.setAttribute("aria-pressed", String(on));
-      store.set("revision", on);
-      redrawAll();
-    };
-    setRevision(store.get("revision", false));
-    revision.addEventListener("click", () => setRevision(!document.body.classList.contains("revision")));
-
     const setAll = open => $$("details", book).forEach(d => { d.open = open; });
     $("#btn-expand").addEventListener("click", () => setAll(true));
     $("#btn-collapse").addEventListener("click", () => setAll(false));
